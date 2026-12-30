@@ -147,6 +147,7 @@ body.dark .meta {
 
 body.dark .about-section .chart-bar,
 body.dark .about-section .resume-header p:first-child:after,
+body.dark .about-section .resume-header p:nth-child(2):after,
 body.dark .contact-section .separator {
     background-color: #444;
 }
@@ -917,7 +918,8 @@ body.video #videobg {
     padding: 27px;
 }
 
-.about-section .resume-header p:first-child:after {
+.about-section .resume-header p:first-child:after,
+.about-section .resume-header p:nth-child(2):after {
     position: absolute;
     content: "";
     right: -4px;
@@ -1460,6 +1462,68 @@ body.video #videobg {
 }
 
 /*** Contact ***/
+
+.work-section .work-project {
+    background: #f7f7f7;
+    padding: 30px;
+}
+
+.work-section .work-project h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.work-section .work-project .project-stack {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.work-section .work-project .project-role {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.work-section .work-project ul {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.work-section .work-project li {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.project-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.dark .work-section .work-project {
+    background-color: #383838;
+}
+
+body.dark .work-section .work-project h3,
+body.dark .work-section .work-project .project-stack,
+body.dark .work-section .work-project .project-role,
+body.dark .work-section .work-project li {
+    color: #fff;
+}
 
 .contact-section #contact-content {
     padding-bottom: 100px;

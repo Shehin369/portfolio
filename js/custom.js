@@ -115,14 +115,15 @@ $(function () {
     }))
 
     /* ----------------------------------------------------------- */
-    /*  EXPERIENCE & EDUCATION CAROUSELS
+    /*  RESUME CAROUSELS
     /* ----------------------------------------------------------- */
     function ResumeCarousels() {
-        $('#experience').on('click', function () {
+        $('#experience').off('click.resumeCarousel').on('click.resumeCarousel', function () {
             $('#educationcarousel').owlCarousel('destroy');
+            $('#projectscarousel').owlCarousel('destroy');
             $('#experience').addClass('active');
-            $('#education').removeClass('active');
-            $('#educationcarousel').removeClass('visiblecarousel').addClass('hiddencarousel');
+            $('#projects, #education').removeClass('active');
+            $('#educationcarousel, #projectscarousel').removeClass('visiblecarousel').addClass('hiddencarousel');
             $('#experiencecarousel').removeClass('hiddencarousel').addClass('visiblecarousel');
             $('#experiencecarousel').owlCarousel({
                 loop: false,
@@ -142,11 +143,12 @@ $(function () {
                 }
             });
         });
-        $('#education').on('click', function () {
+        $('#education').off('click.resumeCarousel').on('click.resumeCarousel', function () {
             $('#experiencecarousel').owlCarousel('destroy');
+            $('#projectscarousel').owlCarousel('destroy');
             $('#education').addClass('active');
-            $('#experience').removeClass('active');
-            $('#experiencecarousel').removeClass('visiblecarousel').addClass('hiddencarousel');
+            $('#experience, #projects').removeClass('active');
+            $('#experiencecarousel, #projectscarousel').removeClass('visiblecarousel').addClass('hiddencarousel');
             $('#educationcarousel').removeClass('hiddencarousel').addClass('visiblecarousel');
             $('#educationcarousel').owlCarousel({
                 loop: false,
@@ -165,7 +167,31 @@ $(function () {
                     }
                 }
             });
-        })
+        });
+        $('#projects').off('click.resumeCarousel').on('click.resumeCarousel', function () {
+            $('#experiencecarousel, #educationcarousel').owlCarousel('destroy');
+            $('#projects').addClass('active');
+            $('#experience, #education').removeClass('active');
+            $('#experiencecarousel, #educationcarousel').removeClass('visiblecarousel').addClass('hiddencarousel');
+            $('#projectscarousel').removeClass('hiddencarousel').addClass('visiblecarousel');
+            $('#projectscarousel').owlCarousel({
+                loop: false,
+                margin: 30,
+                nav: false,
+                responsive: {
+                    0: {
+                        items: 1,
+                        dots: true
+                    },
+                    768: {
+                        items: 2
+                    },
+                    992: {
+                        items: 3
+                    }
+                }
+            });
+        });
     }
     if ($("body").hasClass("index")) {
         $('#experiencecarousel').owlCarousel({
@@ -276,6 +302,7 @@ $(function () {
         if ($("body").hasClass("index")) {
             $('#experiencecarousel').owlCarousel('destroy');
             $('#educationcarousel').owlCarousel('destroy');
+            $('#projectscarousel').owlCarousel('destroy');
             if ($('#experiencecarousel').hasClass('visiblecarousel')) {
                 $('#experiencecarousel').owlCarousel({
                     loop: false,
@@ -294,8 +321,26 @@ $(function () {
                         }
                     }
                 });
-            } else {
+            } else if ($('#educationcarousel').hasClass('visiblecarousel')) {
                 $('#educationcarousel').owlCarousel({
+                    loop: false,
+                    margin: 30,
+                    nav: false,
+                    responsive: {
+                        0: {
+                            items: 1,
+                            dots: true
+                        },
+                        768: {
+                            items: 2
+                        },
+                        992: {
+                            items: 3
+                        }
+                    }
+                });
+            } else if ($('#projectscarousel').hasClass('visiblecarousel')) {
+                $('#projectscarousel').owlCarousel({
                     loop: false,
                     margin: 30,
                     nav: false,
